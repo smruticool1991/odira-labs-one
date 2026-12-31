@@ -760,7 +760,12 @@ PAGE = r"""<!DOCTYPE html>
 const STAGES = ["S0","S1","S2","S3","S4"];
 let selected = "MTR-01";
 function el(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined&&text!==null) e.textContent=text; if(cls) e.className=cls; return e; }
-function timeOnly(iso){ return iso ? iso.substring(11,19) : "-"; }
+function timeOnly(iso){
+  if(!iso) return "-";
+  const d = new Date(iso);
+  if(isNaN(d)) return iso.substring(11,19);
+  return d.toLocaleTimeString("en-GB", {timeZone:"Asia/Kolkata", hour12:false});
+}
 function note(msg){ document.getElementById("note").textContent = msg || ""; }
 function num(v, d){ return (v===null||v===undefined) ? "-" : Number(v).toFixed(d===undefined?1:d); }
 function money(v, unit){
