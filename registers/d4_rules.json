@@ -1,0 +1,104 @@
+{
+  "_about": "Copy of workbook tab D4 (v2, 30 Dec 2026). Rules are checked in strict priority order: P1 safety, P2 data quality, then P3 to P8.",
+  "rules": [
+    {
+      "rule_id": "R-SAFE-01",
+      "priority": "P1",
+      "condition": "Any mandatory OEM/plant safety limit or S4 critical condition breached (x >= L_crit).",
+      "override": "YES - BLOCKS FINANCIAL DEFERRAL",
+      "action": "Urgent escalation per authorised plant procedure; controlled stop / standby swap.",
+      "audit_log": "Log exact breached tag, limit source, timestamp and blocked deferral options.",
+      "review_trigger": "Immediate (0 min); escalate on 30-min SLA",
+      "approver": "Shift In-Charge / Plant Head",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-DATA-01",
+      "priority": "P2",
+      "condition": "Sensor reading missing, stale (>timeout), invalid units, or incomparable load state.",
+      "override": "YES - NO REASSURING GREEN",
+      "action": "Return 'Condition / Risk Unknown'; request field verification / sensor check.",
+      "audit_log": "Specify exact failed quality check; hide health score and financial deferral.",
+      "review_trigger": "Upon valid reading restoration or manual check",
+      "approver": "Maintenance Engineer",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-NORM-01",
+      "priority": "P3",
+      "condition": "Valid readings within S0 healthy band OR approved transient spike criteria (S1 startup/load shock).",
+      "override": "Hard protection trips NEVER filtered",
+      "action": "Continue monitoring / verify transient; suppress duplicate nuisance alerts.",
+      "audit_log": "Record spike duration, load context and transient filter rule applied.",
+      "review_trigger": "Next scheduled telemetry cycle",
+      "approver": "Automated Log (Audit)",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-DRIFT-01",
+      "priority": "P4",
+      "condition": "Persistent drift (S2 Yellow) OR spectral/inspection evidence of suspected fault.",
+      "override": "No automatic shutdown command",
+      "action": "Open engineering review case; collect FFT/lube inspection; compute trend and options.",
+      "audit_log": "Show Health Index, slope r, suspected fault (or Not Assessed) and baseline ref.",
+      "review_trigger": "Routine round (7-14d) or on slope increase",
+      "approver": "Reliability / Maint. Engineer",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-ACCEL-01",
+      "priority": "P5",
+      "condition": "Deterioration slope accelerating (>20% jump across rolling windows) OR T_threshold < planned shutdown.",
+      "override": "Invalidates prior waiting advice",
+      "action": "Reassess immediately; evaluate earlier maintenance window / load de-rating.",
+      "audit_log": "Display old vs new slope and the drop in T.",
+      "review_trigger": "Immediate review within same shift",
+      "approver": "Maintenance Head / Ram",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-FIN-WAIT",
+      "priority": "P6",
+      "condition": "No constraint breach; Expected Waiting Cost < Immediate Cost across ENTIRE uncertainty range.",
+      "override": "Subject to eng. review, spares and crew",
+      "action": "Consider planned shutdown window ONLY if spares/crew and eng. checks pass.",
+      "audit_log": "State sensitivity range, break-even P_fail, spares stock and review conditions.",
+      "review_trigger": "Daily or if reading/shutdown/spares change",
+      "approver": "Maint. Head + Ops Head",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-FIN-AMB",
+      "priority": "P7",
+      "condition": "Expected Waiting Cost uncertainty range crosses Immediate Repair Cost (crosses Break-Even P_fail).",
+      "override": "No definitive saving claimed",
+      "action": "Flag 'FINANCIALLY AMBIGUOUS'; display all feasible alternatives and break-even risk.",
+      "audit_log": "Explain overlap and escalate for judgement.",
+      "review_trigger": "Shorter review (24-48h) + physical inspection",
+      "approver": "Plant Head / CFO + Eng.",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-FIN-NOW",
+      "priority": "P8",
+      "condition": "Immediate Repair Cost < Expected Waiting Cost across ENTIRE uncertainty range.",
+      "override": "Verify feasibility and ops impact",
+      "action": "Consider earlier / immediate intervention; verify spares, crew and shutdown impact.",
+      "audit_log": "Show full scenario cost comparison, risk band and break-even threshold.",
+      "review_trigger": "Same-day planning review",
+      "approver": "Plant Head + Maint. Head",
+      "version": "v1.0"
+    },
+    {
+      "rule_id": "R-DEMO-03",
+      "priority": "P6 (Demo)",
+      "condition": "Valid inputs; T_threshold = 10d; proposed planned outage = 7d; no safety restriction triggered.",
+      "override": "Demo threshold - NOT plant-approved",
+      "action": "Return 'Review planned maintenance' ONLY if risk/cost supports; else show costs only.",
+      "audit_log": "If P_fail unknown, show scenario costs without risk conclusion; log rule version.",
+      "review_trigger": "Re-evaluate on reading, outage or spare change",
+      "approver": "Engineer Approval Required",
+      "version": "v1.0-EXPO"
+    }
+  ]
+}

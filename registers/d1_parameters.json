@@ -1,0 +1,83 @@
+{
+  "_about": "Copy of the Expo demo rows of workbook tab D1 (v2, 30 Dec 2026). Pilot rows stay TBD in the workbook and are not used here. Never label these demo numbers as OEM-approved.",
+  "version": "v1.0-EXPO",
+  "reviewer": "Ramakrishna K",
+  "parameters": [
+    {
+      "parameter_id": "DEMO-MTR-VIB",
+      "asset_id": "MTR-01",
+      "asset_scope": "Expo Synthetic Conveyor Motor (MTR-01)",
+      "measurement": "Overall Vibration Velocity RMS, DE Horizontal",
+      "unit": "mm/s",
+      "direction": "increasing",
+      "baseline": 2.0,
+      "limit": 8.0,
+      "source": "Brief Sec 3A / Ram Revised Sec 2.1 (Synthetic Demo)",
+      "evidence_date": "2026-12-30",
+      "confidence": "Illustrative Only",
+      "calibration_status": "Illustrative / Uncalibrated",
+      "primary": true
+    },
+    {
+      "parameter_id": "DEMO-MTR-TMP",
+      "asset_id": "MTR-01",
+      "asset_scope": "Expo Synthetic Motor (MTR-01)",
+      "measurement": "DE Bearing Temperature",
+      "unit": "°C",
+      "direction": "increasing",
+      "baseline": 66.0,
+      "limit": 95.0,
+      "source": "Expo Reference Matrix (Illustrative IEC 60034-1 range)",
+      "evidence_date": "2026-12-30",
+      "confidence": "Illustrative Only",
+      "calibration_status": "Illustrative / Uncalibrated",
+      "primary": false
+    },
+    {
+      "parameter_id": "DEMO-BRG-ENV",
+      "asset_id": "BRG-02",
+      "asset_scope": "Expo Synthetic Bearing (BRG-02)",
+      "measurement": "Bearing Enveloping Acceleration",
+      "unit": "gE",
+      "direction": "increasing",
+      "baseline": 1.0,
+      "limit": 6.5,
+      "source": "Expo Reference Matrix (Illustrative SKF/FAG range)",
+      "evidence_date": "2026-12-30",
+      "confidence": "Illustrative Only",
+      "calibration_status": "Illustrative / Uncalibrated",
+      "primary": true
+    },
+    {
+      "parameter_id": "DEMO-PMP-PRS",
+      "asset_id": "PMP-04",
+      "asset_scope": "Expo Synthetic Slurry Pump (PMP-04)",
+      "measurement": "Discharge Pressure (lower is worse)",
+      "unit": "bar",
+      "direction": "decreasing",
+      "baseline": 10.5,
+      "limit": 7.0,
+      "source": "Expo Reference Matrix (Illustrative KSB/Kirloskar curve)",
+      "evidence_date": "2026-12-30",
+      "confidence": "Illustrative Only",
+      "calibration_status": "Illustrative / Uncalibrated",
+      "primary": true
+    },
+    {
+      "parameter_id": "DEMO-FLT-DP",
+      "asset_id": "FLT-05",
+      "asset_scope": "Expo Synthetic Filter (FLT-05)",
+      "measurement": "Differential Pressure",
+      "unit": "bar",
+      "direction": "increasing",
+      "baseline": 0.5,
+      "limit": 4.5,
+      "source": "Expo Reference Matrix (Illustrative Hydac/Eaton bypass)",
+      "evidence_date": "2026-12-30",
+      "confidence": "Illustrative Only",
+      "calibration_status": "Illustrative / Uncalibrated",
+      "primary": true
+    }
+  ],
+  "_open_point": "GBX-03 (gearbox) has no row in workbook tab D1. Until Ram gives one, the engine shows 'no D1 entry' for it."
+}

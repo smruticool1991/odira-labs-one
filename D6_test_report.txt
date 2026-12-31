@@ -1,0 +1,78 @@
+ODIRA - D6 VERIFICATION TEST REPORT
+Run at: 2026-12-31T14:11:06+05:30
+Engine: engine-1.0-EXPO | Registers: D1 v1.0-EXPO, D4 v1.0, D5 v1.0-EXPO
+All Expo numbers are Illustrative / Uncalibrated. Decision support only.
+==============================================================================
+
+TC-01  S0 Normal & S1 Transient Spike  ->  PASS
+   [ok] S0: index is about 98%   (got: 98.3%)
+   [ok] S0: rule R-NORM-01, continue monitoring   (got: R-NORM-01)
+   [ok] S1: 6.2 mm/s spike for 2 s is filtered as a transient   (got: True)
+   [ok] S1: index stays about 98%, no alarm   (got: TRANSIENT VERIFIED)
+   [ok] S1: same spike sent 3 times gives 1 log entry (no duplicate alerts)   (got: 1 entry)
+   [ok] Hard limit is never filtered: a spike of 8.5 mm/s goes to R-SAFE-01   (got: R-SAFE-01)
+
+TC-02  S2 Persistent Drift  ->  PASS
+   [ok] Index = 73.3%   (got: 73.3%)
+   [ok] Rate r = 0.08 mm/s/day   (got: 0.080)
+   [ok] Time to limit = 55 days   (got: 55.0 days)
+   [ok] Rule R-DRIFT-01: open review case   (got: R-DRIFT-01)
+   [ok] No automatic shutdown instruction   (got: WATCH)
+
+TC-03  S3 Developing Fault (Synthetic)  ->  PASS
+   [ok] Index = 50.0%   (got: 50.0%)
+   [ok] Rate r = 0.30 mm/s/day   (got: 0.30)
+   [ok] Time to limit = 10.0 days   (got: 10.0 days)
+   [ok] Shutdown in 7 days: failure chance 12% (band 6% to 18%) from the labelled demo table   (got: 12.0% (6.0% to 18.0%))
+   [ok] Conveyor, 7 days: waiting cost Rs 67,600 to Rs 1,22,800 against Rs 2,00,000 now   (got: Rs 67,600 to Rs 122,800 vs Rs 200,000)
+   [ok] Break-even failure chance = 34.78%   (got: 34.78%)
+   [ok] Rule R-DEMO-03: review planned maintenance   (got: R-DEMO-03)
+   [ok] Shutdown moved to 5 days: cost range recalculates (Rs 58,400 to Rs 95,200)   (got: Rs 58,400 to Rs 95,200)
+   [ok] Shutdown moved to 12 days: result changes (limit expected at 10 days, before the shutdown)   (got: R-ACCEL-01, WAITING NOT ADVISED)
+   [ok] Same case with DRI numbers: Rs 5.24 to 11.72 lakh vs 10.33 lakh = FINANCIALLY AMBIGUOUS   (got: FINANCIALLY AMBIGUOUS)
+   OPEN POINT FOR RAM: At 12 days the demo failure-chance table has no value (it stops at 10 days) and the limit is expected at 10 days. The engine therefore blocks 'wait' and gives no waiting-cost range. Ram to confirm this is the intended behaviour.
+   OPEN POINT FOR RAM: The demo table gives 12% for 7 days, but the D5 conveyor example uses a 15% point. This run uses the table (12%). Ram to confirm.
+
+TC-04A  Accelerating Trend (Knee-Point)  ->  PASS
+   [ok] Same reading x = 5.0 mm/s, index 50.0%   (got: x=5.0)
+   [ok] Rate jumps from 0.30 to 0.60 mm/s/day   (got: 0.30 -> 0.60)
+   [ok] Time to limit drops to 5.0 days (less than the 7-day shutdown)   (got: 5.0 days)
+   [ok] Speeding-up flag is raised   (got: True)
+   [ok] Rule R-ACCEL-01: reassess immediately; earlier waiting advice is cancelled   (got: R-ACCEL-01)
+   [ok] Option 'planned shutdown' is blocked   (got: Blocked)
+
+TC-04B  Missing / Stale Input Gate  ->  PASS
+   [ok] Stale reading: condition = UNKNOWN   (got: UNKNOWN)
+   [ok] No index is shown (never green)   (got: None)
+   [ok] No projected crossing time   (got: None)
+   [ok] No financial deferral is shown   (got: hidden)
+   [ok] Rule R-DATA-01: data-quality warning, request field check   (got: R-DATA-01)
+   [ok] A 'not a number' reading is also UNKNOWN   (got: UNKNOWN)
+
+TC-05  S4 Critical Safety Override  ->  PASS
+   [ok] x = 8.4 mm/s: raw index is below zero (-6.67%) and breach is detected before clipping   (got: raw -6.67%, shown 0.0%)
+   [ok] Financial deferral is BLOCKED even with a very low assumed failure chance (1% to 2%)   (got: blocked)
+   [ok] Rule R-SAFE-01: urgent escalation   (got: R-SAFE-01)
+   [ok] Breach is caught from the reading itself, even if the stage was sent as S3   (got: R-SAFE-01)
+
+TC-06  Financial Cross-Check (Conveyor & DRI)  ->  PASS
+   [ok] Conveyor costs: now Rs 2,00,000, planned Rs 40,000, breakdown Rs 5,00,000   (got: 200000 / 40000 / 500000)
+   [ok] Conveyor break-even = 34.78%   (got: 34.78%)
+   [ok] Conveyor point at 15% = Rs 1,09,000   (got: Rs 109,000)
+   [ok] Conveyor 7.5%-22.5%: Rs 74,500 to Rs 1,43,500 = WAITING LOWER   (got: WAITING LOWER)
+   [ok] Conveyor 15%-45%: Rs 1,09,000 to Rs 2,47,000 = FINANCIALLY AMBIGUOUS   (got: FINANCIALLY AMBIGUOUS)
+   [ok] Conveyor 40%-60%: Rs 2,24,000 to Rs 3,16,000 = IMMEDIATE LOWER   (got: IMMEDIATE LOWER)
+   [ok] DRI break-even = 15.43%   (got: 15.43%)
+   [ok] DRI 6%-18%: Rs 5.24 to 11.72 lakh vs 10.33 lakh = FINANCIALLY AMBIGUOUS; point at 12% = 8.48 lakh   (got: FINANCIALLY AMBIGUOUS)
+   [ok] No 'saving' is claimed when the range crosses the repair-now cost   (got: ok)
+
+EXTRA CHECKS (not part of D6)
+   [ok] Bearing life at 1.25x / 1.5x / 2x load = 51.2% / 29.6% / 12.5%   (got: 51.2 / 29.6 / 12.5)
+   [ok] Survival formula 1 - 0.748/0.85 = 12.0%   (got: 12.0%)
+   [ok] 'Lower is worse' direction works: pump at 8.75 bar (10.5 -> 7.0) = 50.0%   (got: 50.0%)
+   [ok] Gearbox has no D1 row, so no index is invented for it   (got: NO D1 ENTRY)
+   [ok] Fault type shows 'Not Assessed' (no spectrum evidence in the demo)   (got: Not Assessed)
+
+==============================================================================
+TEST CASES PASSED: 7 of 7     (single checks passed: 51 of 51)
+Status in the workbook stays 'Pending' until Ram reviews and signs off.

@@ -1,0 +1,14 @@
+data/
+__pycache__/
+*.pyc
+*.bat
+*.csv
+*.txt
+*.md
+run_checks.py
+run_d6_tests.py
+send_test.py
+.git
+.gitignore
+Dockerfile
+.dockerignore

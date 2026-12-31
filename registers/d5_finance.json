@@ -1,0 +1,85 @@
+{
+  "_about": "Copy of workbook tab D5 (v2, 30 Dec 2026). Hypothetical worked scenarios. Uses variable contribution margin, never selling price.",
+  "calibration_status": "Illustrative / Uncalibrated",
+  "p_fail_expo_table": {
+    "_label": "Demo assumption - NOT a calibrated probability",
+    "_source": "Ram's Solution document, section 3.4 (Expo assumption table)",
+    "days_to_percent": {
+      "1": 1,
+      "3": 4,
+      "5": 8,
+      "7": 12,
+      "10": 30
+    }
+  },
+  "sensitivity_relative_pct": 50,
+  "default_scenario": "conveyor",
+  "scenarios": {
+    "conveyor": {
+      "name": "Conveyor Motor - planned shutdown",
+      "currency_unit": "₹",
+      "decimals": 0,
+      "inputs": {
+        "output_rate_tph": 100,
+        "contribution_per_tonne": 200,
+        "repair_now_outage_h": 8,
+        "repair_now_direct_cost": 40000,
+        "planned_total_cost": 40000,
+        "breakdown_outage_h": 20,
+        "breakdown_direct_cost": 100000
+      }
+    },
+    "dri": {
+      "name": "DRI Plant cross-check",
+      "currency_unit": "₹ lakh",
+      "decimals": 2,
+      "totals": {
+        "c_now": 10.33,
+        "c_planned": 2.0,
+        "c_breakdown": 56.0
+      }
+    }
+  },
+  "options": [
+    {
+      "id": "OPT-1",
+      "action": "Immediate Controlled Repair",
+      "downtime": "8 hrs unplanned/short stop",
+      "readiness": "Confirm bearing stock and crew",
+      "cost_basis": "Outage + direct repair + inspection",
+      "constraint": "Must respect safe shutdown SOP"
+    },
+    {
+      "id": "OPT-2",
+      "action": "Inspect and Shorter Review (24h)",
+      "downtime": "0 hrs (online FFT/IR/lube)",
+      "readiness": "Reliability tech + analyzer",
+      "cost_basis": "Incremental inspection cost only",
+      "constraint": "Allowed only if below S4 and stable slope"
+    },
+    {
+      "id": "OPT-3",
+      "action": "Earlier Opportunity Outage",
+      "downtime": "Fits shift/chute clearing",
+      "readiness": "Pre-stage bearing and crew",
+      "cost_basis": "Lower outage loss + direct repair",
+      "constraint": "Verify window >= repair duration"
+    },
+    {
+      "id": "OPT-4",
+      "action": "Scheduled Planned Shutdown",
+      "downtime": "0 incremental outage loss",
+      "readiness": "Pre-booked in ERP work order",
+      "cost_basis": "Direct repair + daily monitoring",
+      "constraint": "Blocked on S4 or if limit is expected before the shutdown"
+    },
+    {
+      "id": "OPT-5",
+      "action": "Standby Swap / Load De-Rating",
+      "downtime": "Switchover (<30 min) or reduced t/h",
+      "readiness": "Verify standby healthy",
+      "cost_basis": "Margin loss on de-rate (if any)",
+      "constraint": "Requires standby unit or buffer (site-dependent)"
+    }
+  ]
+}
